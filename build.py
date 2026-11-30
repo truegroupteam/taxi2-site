@@ -33,6 +33,26 @@ TYPES = {
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
 }
+# Google Tag Manager (taxi2.bg, GA4 G-SDDFR49T6K). Added to every page at build time,
+# so a rebuild can never drop it again (it was lost on 21.10 and on 17.11).
+GTM_ID = 'GTM-NVTDC2DS'
+GTM_HEAD = ("<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':"
+            "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),"
+            "dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;"
+            "f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" + GTM_ID + "');</script>\n"
+            "<!-- End Google Tag Manager -->\n")
+GTM_BODY = ('<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id='
+            + GTM_ID + '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+            '<!-- End Google Tag Manager (noscript) -->\n')
+
+
+def add_gtm(html):
+    if GTM_ID in html:
+        return html
+    html = html.replace('<head>\n', '<head>\n' + GTM_HEAD, 1)
+    return re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + GTM_BODY, html, count=1)
+
+
 TEXT = ('text/', 'application/javascript', 'application/xml', 'application/json')
 
 # Served in this order; anything not listed follows, sorted.
@@ -73,7 +93,7 @@ def main():
         if typ.startswith(TEXT):
             text = path.read_text(encoding='utf-8')
             if typ.startswith('text/html'):
-                text = stamp_versions(text, assets)
+                text = add_gtm(stamp_versions(text, assets))
             value = 'text: ' + json.dumps(text, ensure_ascii=False)
         else:
             value = 'b64: ' + json.dumps(base64.b64encode(path.read_bytes()).decode())

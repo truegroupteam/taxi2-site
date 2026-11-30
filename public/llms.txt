@@ -1,0 +1,24 @@
+# Two Taxi (taxi2.bg)
+
+> Two Taxi е ново такси в Пловдив, България, с поръчки през приложение и без диспечер. Набираме шофьори: без ефир, без смени и без дневни такси. До 1 април 2027 всичко за шофьорите е безплатно; после 10 € на месец и от 0,40 € до 0,34 € за изпълнена поръчка (с ДДС). Приложението за пътници тръгва скоро. Контакт: office@taxi2.bg.
+
+## За шофьори
+- [Начало: карай с Two](https://taxi2.bg/): условия, цени и кандидатстване
+- [Работа шофьор на такси в Пловдив](https://taxi2.bg/rabota-shofyor-taksi-plovdiv)
+- [Такси без ефир: колко плащаш](https://taxi2.bg/taksi-bez-efir)
+- [Как да стана таксиметров шофьор](https://taxi2.bg/kak-da-stana-taksimetrov-shofyor)
+- [Въпроси и отговори](https://taxi2.bg/vaprosi)
+
+## За пътници
+- [Такси в Пловдив от приложението](https://taxi2.bg/patnitsi)
+- [Забравени вещи](https://taxi2.bg/zabravena-vesht)
+
+## Софтуер за таксиметрови фирми (Taxi Labs)
+- [Софтуер без диспечер](https://taxi2.bg/softuer)
+
+## English
+- [Taxi in Plovdiv from your phone](https://taxi2.bg/en)
+- [Taxi driver jobs in Plovdiv](https://taxi2.bg/taxi-driver-jobs-plovdiv)
+- [Taxi without a dispatch fee](https://taxi2.bg/taxi-without-dispatch-fee)
+- [How to become a taxi driver in Bulgaria](https://taxi2.bg/become-a-taxi-driver-bulgaria)
+- [Taxi company software](https://taxi2.bg/software)
