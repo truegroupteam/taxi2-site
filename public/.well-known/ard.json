@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Two Taxi (taxi2.bg)",
+    "identifier": "did:web:taxi2.bg",
+    "documentationUrl": "https://taxi2.bg/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:taxi2.bg:docs:two-taxi-plovdiv",
+      "displayName": "Two Taxi Plovdiv – guide for AI agents",
+      "type": "text/markdown",
+      "url": "https://taxi2.bg/llms.txt",
+      "description": "Two Taxi is a taxi in Plovdiv, Bulgaria, ordered through an app with no dispatcher. It recruits taxi drivers (no radio fee, free until 1 April 2027), lists Plovdiv taxi prices and offers dispatch-free software for taxi companies (Taxi Labs).",
+      "representativeQueries": [
+        "taxi driver job in Plovdiv",
+        "taxi in Plovdiv without a dispatcher",
+        "taxi prices Plovdiv per km",
+        "работа шофьор на такси Пловдив"
+      ],
+      "tags": ["taxi", "plovdiv", "bulgaria", "jobs", "drivers"]
+    }
+  ]
+}
