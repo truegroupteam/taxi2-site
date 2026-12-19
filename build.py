@@ -32,6 +32,7 @@ TYPES = {
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
+    '.woff2': 'font/woff2',
 }
 # Google Tag Manager (taxi2.bg, GA4 G-SDDFR49T6K). Added to every page at build time,
 # so a rebuild can never drop it again (it was lost on 21.10 and on 17.11).
@@ -53,7 +54,7 @@ def add_gtm(html):
     return re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + GTM_BODY, html, count=1)
 
 
-TEXT = ('text/', 'application/javascript', 'application/xml', 'application/json')
+TEXT = ('text/', 'application/javascript', 'application/xml', 'application/json', 'application/ard+json')
 
 # Served in this order; anything not listed follows, sorted.
 ORDER = ['/site.css', '/site.js', '/favicon.ico', '/apple-touch-icon.png',
@@ -87,7 +88,8 @@ def main():
     files, assets = collect()
     entries = []
     for url, path in files:
-        typ = TYPES.get(path.suffix.lower())
+        # ARD manifest for AI agents: clients expect its own media type.
+        typ = 'application/ard+json' if url == '/.well-known/ard.json' else TYPES.get(path.suffix.lower())
         if not typ:
             raise SystemExit('Unknown file type: ' + str(path))
         if typ.startswith(TEXT):
