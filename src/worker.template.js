@@ -237,6 +237,8 @@ async function legal(url, env, ctx) {
   }
 }
 
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=bg.taxi2.app';
+
 // Short entry points: taxi2.bg/admin, /app, /driver lead to the platform.
 const PORTALS = {
   '/admin': 'https://admin.taxi2.bg/',
@@ -252,6 +254,19 @@ export default {
       url.hostname = 'taxi2.bg';
       return Response.redirect(url.toString(), 301);
     }
+    const clean = url.pathname.replace(/\/+$/, '');
+    // taxi2.bg/iztegli (BG) and /get (EN): one link for ads, stickers and QR codes.
+    // Android → Google Play, iPhone → „Очаквайте скоро в App Store“, computer → download block.
+    if (clean === '/iztegli' || clean === '/get') {
+      const ua = request.headers.get('User-Agent') || '';
+      const home = clean === '/get' ? '/en' : '/';
+      let to = home + '#app';
+      if (/Android/i.test(ua)) to = PLAY_URL;
+      else if (/iPhone|iPad|iPod/i.test(ua)) to = home + '#iphone';
+      return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store', Vary: 'User-Agent' } });
+    }
+    // The passenger page used to live at /patnitsi; the home page is for passengers now.
+    if (clean === '/patnitsi') return Response.redirect(url.origin + '/', 301);
     const portal = PORTALS[url.pathname.replace(/\/+$/, '')];
     if (portal) return Response.redirect(portal, 302);
     if (url.pathname === '/api/apply' || url.pathname === '/api/contact') {
